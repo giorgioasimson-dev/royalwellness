@@ -81,18 +81,18 @@ export function TreatmentList({ variant = "home" }: { variant?: "home" | "page" 
             {group.items.map((item) => {
               const price = formatPrice(item);
               return (
-                <li key={item.id} className="flex gap-5">
+                <li key={item.id} className="flex gap-5 lg:gap-6">
                   {item.image ? (
                     <Photo
                       photo={{ ...item.image, alt: "" }}
-                      sizes="64px"
-                      className="mt-1 h-13 w-13 shrink-0 lg:h-16 lg:w-16"
+                      sizes="(min-width: 1024px) 128px, 96px"
+                      className="h-24 w-24 shrink-0 lg:h-32 lg:w-32"
                       style={petalFrame}
                     />
                   ) : (
                     <span
                       aria-hidden="true"
-                      className="mt-1 h-13 w-13 shrink-0 bg-surface lg:h-16 lg:w-16"
+                      className="h-24 w-24 shrink-0 bg-surface lg:h-32 lg:w-32"
                       style={petalFrame}
                     />
                   )}

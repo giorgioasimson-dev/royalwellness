@@ -20,8 +20,9 @@ const photo = (id: string, w: number, h: number, alt: string, position?: string)
 });
 
 export const photos = {
-  slide1: photo("slide-1", 1080, 1350, "Lang haar met warme karamelkleurige lokken, van achteren gezien in de salon", "50% 40%"),
-  slide2: photo("slide-2", 920, 740, "Steil haar met lichte highlights, van beide kanten gezien"),
+  // Slide 1 en 2 vervangen op 20 okt 2026 (aangeleverd door Giorgio). Herkomst en gebruiksrecht van slide 1 nog bevestigen.
+  slide1: photo("slide-1", 1200, 1500, "Vrouw met lang, golvend blond haar", "62% 30%"),
+  slide2: photo("slide-2", 481, 480, "Bruin haar met karamelkleurige highlights en golven, van achteren gezien", "45% 50%"),
   slide3: photo("slide-3", 720, 960, "Lang haar met koperkleurige highlights en losse krullen", "50% 45%"),
   eigenaresse: photo("eigenaresse", 1365, 2048, "De eigenaresse van Royal Wellness Lounge tijdens een gezichtsbehandeling", "50% 35%"),
   haarBalayage: photo("haar-balayage", 1440, 1800, "Lang haar met zandblonde balayage en zachte krullen"),
