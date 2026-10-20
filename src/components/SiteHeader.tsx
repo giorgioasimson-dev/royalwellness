@@ -297,7 +297,7 @@ export function SiteHeader() {
   return (
     <header className="on-dark sticky top-0 z-40 bg-brand-green text-ivory">
       <div className="container-page flex h-[var(--header-h)] items-center justify-between">
-        <Logo className="h-11 w-auto lg:h-14" />
+        <Logo className="h-14 w-auto lg:h-20" />
         <DesktopNav />
         <MobileNav />
       </div>

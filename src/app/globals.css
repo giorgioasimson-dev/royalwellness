@@ -7,6 +7,8 @@
   --color-green-soft: #47593d;
   --color-gold-logo: #e1ac15;
   --color-gold-accent: #b49762;
+  /* Goud voor tekst op licht (contrast ca. 5,5:1 op ivory); gold-logo/gold-accent zijn daar te licht. */
+  --color-gold-text: #7a5e25;
   --color-background: #f7f3eb;
   --color-ivory: #f7f3eb;
   --color-surface: #eee7db;
@@ -23,7 +25,7 @@
 :root {
   --gutter: 20px;
   --bar-h: 44px;
-  --header-h: 64px;
+  --header-h: 76px;
   --focus: var(--color-brand-green);
   /* Het lotusblad uit het logo: twee ronde, twee spitse hoeken. */
   --petal: 0 1.4em 0 1.4em;
@@ -37,7 +39,7 @@
 
 @media (min-width: 1024px) {
   :root {
-    --header-h: 80px;
+    --header-h: 100px;
   }
 }
 
@@ -199,56 +201,10 @@ h3 {
   transform: rotate(180deg);
 }
 
-/* ---------- Hero ---------- */
-.hero-petal {
-  position: absolute;
-  aspect-ratio: 1;
-  border-radius: 0 100% 0 100%;
-  background: var(--color-green-soft);
-  transform: rotate(45deg);
-  /* Telefoon: in een eigen vak onder de tekst; bovenpunt precies bovenaan (0,207 × zijde boven het element). */
-  width: 120vw;
-  left: -10vw;
-  top: 24.85vw;
-}
-
-/* Bediening van de slideshow: onderaan het blad. */
-.hero-slide-controls {
-  bottom: 16px;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-@media (min-width: 640px) and (max-width: 1023px) {
-  .hero-petal {
-    width: 70vw;
-    left: 15vw;
-    top: 14.5vw;
-  }
-}
-
-@media (min-width: 1024px) {
-  /* Desktop: komt van rechts binnen, ~120vh hoog, midden op 78% / 55%. */
-  .hero-petal {
-    width: 85vh;
-    left: calc(78% - 42.5vh);
-    top: calc(55% - 42.5vh);
-  }
-
-  .hero-slide-controls {
-    bottom: 104px;
-    left: 78%;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .rise {
     animation: rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
     animation-delay: calc(var(--i, 0) * 80ms + 100ms);
-  }
-
-  .hero-petal {
-    animation: petal-in 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
   /* Slideshow: de actieve foto zoomt heel langzaam uit (alleen transform). */
@@ -290,13 +246,6 @@ h3 {
   from {
     opacity: 0;
     transform: translateY(24px);
-  }
-}
-
-@keyframes petal-in {
-  from {
-    opacity: 0;
-    transform: rotate(30deg) scale(0.9);
   }
 }
 
