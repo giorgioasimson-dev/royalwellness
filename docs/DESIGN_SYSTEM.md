@@ -12,7 +12,7 @@ De banner (aangeleverd): groene compositie met dunne gouden rand, bovenaan "WE M
 | --- | --- | --- |
 | `brand-green` | `#3A4932` | Gemeten uit logobestand eerder; header, lopende balk, knoppen, footer |
 | `green-soft` | te meten uit banner | Verloop in hero |
-| `gold-logo` | te meten uit logobestand (helder geelgoud, feller dan `gold-accent`) | Alleen logo en grote koppen op groen |
+| `gold-logo` | `#E1AC15` (gemeten uit logo; helder geelgoud, feller dan `gold-accent`) | Alleen logo en grote koppen op groen |
 | `gold-accent` | `#B49762` | Subtiel UI-accent: lijnen, iconen, kaders |
 | `background` | `#F7F3EB` | Warme lichte achtergrond |
 | `surface` | `#EEE7DB` | Kaarten, afwisselende secties |
@@ -32,7 +32,7 @@ Spacing: 4, 8, 12, 16, 24, 32, 48, 64, 96 px. Hoekradius 8 px (knoppen), 12 px (
 
 ## Onderdeel 1 — Lopende balk (announcement bar)
 Allereerste element bovenaan elke pagina.
-- Inhoud (config, niet hard gecodeerd): "Welkom in your Royal Wellness Lounge" gevolgd door de actie "Boek je afspraak". Tekst staat zoals aangeleverd; of dit "jouw" moet zijn is nog te bevestigen.
+- Inhoud (config, niet hard gecodeerd): "Welkom in your Royal Wellness Lounge" gevolgd door de actie "Boek je afspraak". Tekst bevestigd door Gio (20 okt 2026): "your" is bewust.
 - "Boek je afspraak" opent WhatsApp met voorgevuld bericht (nooit automatisch verzonden). Staat de Fresha-schakelaar aan, dan mag dit later naar boekingsoptie veranderen.
 - Stijl: `brand-green` achtergrond, ivoor tekst, goud (`gold-accent`) als sierscheiding (bijv. kleine lotus/ruit) tussen herhalingen, actie als pil met ivoor rand. Hoogte circa 40 px.
 - Beweging: tekst loopt rustig van rechts naar links (CSS `translateX`, geen JavaScript nodig), herhaald voor een naadloze lus. Pauzeert bij hover en toetsenbordfocus.

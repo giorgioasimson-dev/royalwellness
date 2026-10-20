@@ -1,0 +1,300 @@
+@import "tailwindcss";
+
+/* Tokens uit docs/DESIGN_SYSTEM.md. "te meten"-tokens volgen zodra de bannerbeelden er zijn. */
+@theme {
+  --color-brand-green: #3a4932;
+  /* Voorlopig: green-soft wordt nog uit de banner gemeten. */
+  --color-green-soft: #47593d;
+  --color-gold-logo: #e1ac15;
+  --color-gold-accent: #b49762;
+  --color-background: #f7f3eb;
+  --color-ivory: #f7f3eb;
+  --color-surface: #eee7db;
+  --color-text: #252925;
+  --color-border: #d8d0c2;
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-inter), Inter, system-ui, sans-serif;
+
+  --radius-card: 12px;
+  --radius-panel: 8px;
+}
+
+:root {
+  --gutter: 20px;
+  --bar-h: 44px;
+  --header-h: 64px;
+  --focus: var(--color-brand-green);
+  /* Het lotusblad uit het logo: twee ronde, twee spitse hoeken. */
+  --petal: 0 1.4em 0 1.4em;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 80px;
+  }
+}
+
+html {
+  color-scheme: light;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.6;
+  touch-action: manipulation;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+.on-dark {
+  --focus: var(--color-gold-logo);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.container-page {
+  width: 100%;
+  max-width: calc(1200px + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Balk en header lopen over de volle breedte, op dezelfde marges als de pagina-rand. */
+.container-wide {
+  width: 100%;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- Knop in de vorm van het lotusblad ---------- */
+.btn-petal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 48px;
+  padding: 0.75em 1.6em;
+  border-radius: var(--petal);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    transform 200ms ease;
+}
+
+.btn-petal:active {
+  transform: scale(0.97);
+}
+
+.btn-gold {
+  background: var(--color-gold-logo);
+  color: var(--color-text);
+}
+
+.btn-gold:hover {
+  background: #f0c23a;
+}
+
+.btn-ivory {
+  background: var(--color-ivory);
+  color: var(--color-brand-green);
+}
+
+.btn-ivory:hover {
+  background: #fffaf0;
+}
+
+.btn-green {
+  background: var(--color-brand-green);
+  color: var(--color-ivory);
+}
+
+.btn-green:hover {
+  background: #2e3b28;
+}
+
+/* Klein lotusblad als opsommingsteken. */
+.petal-dot {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 0 100% 0 100%;
+  background: currentColor;
+  transform: rotate(45deg);
+  flex: none;
+}
+
+/* ---------- Lopende balk ---------- */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 48s linear infinite;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track,
+.marquee[data-paused="true"] .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Mobiel menu (native dialog) ---------- */
+.mobile-nav {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-brand-green);
+  color: var(--color-ivory);
+  overscroll-behavior: contain;
+}
+
+.mobile-nav::backdrop {
+  background: transparent;
+}
+
+.mobile-nav summary {
+  list-style: none;
+}
+
+.mobile-nav summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-nav details[open] .chevron {
+  transform: rotate(180deg);
+}
+
+/* ---------- Hero ---------- */
+.hero-petal {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 0 100% 0 100%;
+  background: var(--color-green-soft);
+  transform: rotate(45deg);
+  /* Telefoon: onderaan, horizontaal gecentreerd, door de onderrand afgesneden. */
+  width: 92vw;
+  left: 4vw;
+  top: calc(100% - 52vw);
+}
+
+.hero-petal--line {
+  background: transparent;
+  border: 1.5px solid var(--color-gold-accent);
+  opacity: 0.7;
+  width: 70vw;
+  left: 15vw;
+  top: calc(100% - 30vw);
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero-petal {
+    width: 60vw;
+    left: 20vw;
+    top: calc(100% - 34vw);
+  }
+
+  .hero-petal--line {
+    width: 44vw;
+    left: 28vw;
+    top: calc(100% - 20vw);
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Desktop: komt van rechts binnen, ~120vh hoog, midden op 78% / 55%. */
+  .hero-petal {
+    width: 85vh;
+    left: calc(78% - 42.5vh);
+    top: calc(55% - 42.5vh);
+  }
+
+  .hero-petal--line {
+    width: 56vh;
+    left: calc(78% - 28vh);
+    top: calc(55% - 28vh);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 80ms + 100ms);
+  }
+
+  .hero-petal {
+    animation: petal-in 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .hero-petal--line {
+    animation-delay: 250ms;
+  }
+}
+
+/* Entree van secties bij scrollen: pure CSS (scroll-driven). Browsers zonder ondersteuning tonen alles direct. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes petal-in {
+  from {
+    opacity: 0;
+    transform: rotate(30deg) scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -19,7 +19,7 @@ Volgorde (zie `docs/DESIGN_SYSTEM.md` voor details):
 
 ## Wat Royal / Giorgio nog moet aanleveren
 **Nodig om de homepage te starten**
-- [ ] Logo als SVG of PNG met transparante achtergrond in `assets/brand/` (het aangeleverde logo staat op effen groen en werkt in een groene header).
+- [x] Logo als SVG of PNG met transparante achtergrond in `assets/brand/` (gedaan 20 okt: `rw-logo-gold-transparent.png`, `rw-logo-gold.svg`, `rw-logo-on-green.svg`; SVG is automatisch getraceerd, vraag Royal nog om het originele vectorbestand).
 - [ ] Bronbeelden van de banner los (medewerkster, behandeltafel, tuin) in `assets/brand/`.
 - [x] WhatsApp-nummer voor "Boek je afspraak": +597 754-7357 (bevestigd door Gio) → `https://wa.me/5977547357?text=...`
 - [x] Definitieve tekst van de lopende balk: "Welkom in your Royal Wellness Lounge" + knop "Boek je afspraak" (bevestigd door Gio, 20 oktober 2026; "your" is bewust).

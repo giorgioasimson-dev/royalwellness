@@ -13,3 +13,11 @@ node_modules/
 
 # Omgevingsvariabelen en geheimen
 .env*
+/out/
+/build
+/coverage
+.vercel
+*.pem
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
