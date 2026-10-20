@@ -1,10 +1,14 @@
 import type React from "react";
 import { SectionTitle } from "@/components/ui";
+import { isProduction } from "@/config/env";
 import { business } from "@/content/business";
 
 // Blueprint "Tabbed index cards": gestapelde kaarten met een tab, native <details name> (één tegelijk open).
 // Alleen antwoorden die vaststaan; wat Royal nog moet aanleveren staat er eerlijk bij.
-const items = [
+type Item = { tab: string; q: string; a: string; previewOnly?: boolean; placeholder?: boolean };
+
+// previewOnly: alleen op previews. placeholder: blokkeert de productiebuild tot Royal het antwoord aanlevert.
+const items: Item[] = [
   {
     tab: "Boeken",
     q: "Hoe maak ik een afspraak?",
@@ -19,16 +23,19 @@ const items = [
     tab: "Prijzen",
     q: "Kloppen de prijzen op deze site?",
     a: "Nog niet: dit is een voorbeeldversie en de prijzen zijn voorbeelden. Vraag de actuele prijs via WhatsApp.",
+    previewOnly: true,
   },
   {
     tab: "Adres",
     q: "Waar vind ik Royal Wellness Lounge?",
     a: `Aan de ${business.address.value}. Een routebeschrijving volgt.`,
+    placeholder: true, // routebeschrijving en kaartpin nog aanleveren
   },
   {
     tab: "Tijden",
     q: "Wat zijn de openingstijden?",
     a: "De openingstijden volgen binnenkort. Tot die tijd kun je ze via WhatsApp vragen.",
+    placeholder: true, // openingstijden nog aanleveren
   },
 ];
 
@@ -39,6 +46,7 @@ const tones = [
 ];
 
 export function Faq() {
+  const visible = items.filter((item) => !(item.previewOnly && isProduction));
   return (
     <section aria-labelledby="faq-title" className="container-page pb-[clamp(96px,12vw,200px)]">
       <div className="lg:mx-auto lg:max-w-[880px]">
@@ -47,13 +55,14 @@ export function Faq() {
         </SectionTitle>
 
         <div className="reveal mt-14">
-          {items.map((item, i) => (
+          {visible.map((item, i) => (
             <details
               key={item.tab}
               name="faq"
+              data-placeholder={item.placeholder ? "faq" : undefined}
               open={i === 0}
               className={`group relative mt-10 pb-10 ${tones[i % tones.length]}`}
-              style={{ zIndex: i + 1, marginBottom: i < items.length - 1 ? "-40px" : 0 }}
+              style={{ zIndex: i + 1, marginBottom: i < visible.length - 1 ? "-40px" : 0 }}
             >
               <summary className="flex min-h-[72px] cursor-pointer list-none items-center justify-between gap-4 px-5 pt-5 text-[20px] font-medium md:px-8 [&::-webkit-details-marker]:hidden">
                 {/* De tab staat in de summary: van een gesloten <details> toont de browser alleen de summary. */}

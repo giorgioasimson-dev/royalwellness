@@ -81,7 +81,6 @@ export function TreatmentList({ variant = "home" }: { variant?: "home" | "page" 
                 <li key={item.id} className="flex gap-5">
                   <span
                     aria-hidden="true"
-                    data-placeholder="foto"
                     className="mt-1 h-13 w-13 shrink-0 bg-surface lg:h-16 lg:w-16"
                     style={{ borderRadius: "0 50% 0 50%" }}
                   />
@@ -98,9 +97,11 @@ export function TreatmentList({ variant = "home" }: { variant?: "home" | "page" 
                       {price && <span className="shrink-0 text-[17px] tabular-nums">{price}</span>}
                     </div>
                     <TreatmentFacts item={item} />
-                    <p className="mt-2 text-[16px] text-text/75">
-                      {item.shortDescription ?? "Omschrijving volgt."}
-                    </p>
+                    {item.shortDescription ? (
+                      <p className="mt-2 text-[16px] text-text/75">{item.shortDescription}</p>
+                    ) : (
+                      !isProduction && <p className="mt-2 text-[16px] text-text/75">Omschrijving volgt.</p>
+                    )}
                     <a
                       href={whatsappUrl(treatmentMessage(item.name))}
                       target="_blank"

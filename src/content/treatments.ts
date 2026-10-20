@@ -2,6 +2,8 @@
 // GEEN echte tarieven: elke prijs en duur hieronder is `placeholder` of `historical`.
 // Vóór livegang vervangt Royal elke waarde, of de behandeling wordt verborgen (published: false).
 
+import { isProduction } from "@/config/env";
+
 export type CategoryId = "gezicht" | "massage-lichaam" | "haar" | "handen-voeten";
 export type PriceMode = "fixed" | "from" | "on_request" | "unconfirmed";
 export type ValueStatus = "verified" | "historical" | "placeholder";
@@ -67,9 +69,7 @@ export const treatments: Treatment[] = [
   t("paraffinebehandeling", "handen-voeten", "Paraffinebehandeling handen/voeten", 450, "fixed", "placeholder", 30, "Facebookbericht"),
 ];
 
-/** Productie = Vercel-productie of expliciet SITE_ENV=production. Al het andere is een preview. */
-export const isProduction =
-  process.env.SITE_ENV === "production" || process.env.VERCEL_ENV === "production";
+export { isProduction };
 
 /** Wat nog niet door Royal bevestigd is, mag niet live: de productiebuild faalt dan. */
 export function assertPublishable(records: Treatment[]): void {

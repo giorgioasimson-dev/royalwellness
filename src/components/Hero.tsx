@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { isProduction } from "@/config/env";
 import { bookingMessage } from "@/config/site";
 import { whatsappUrl } from "@/lib/links";
 
@@ -13,12 +14,14 @@ export function Hero() {
       <div className="hero-petal" aria-hidden="true" />
       <div className="hero-petal hero-petal--line" aria-hidden="true" />
       {/* PLACEHOLDER: hier komt een foto uit de banner van Royal (behandeltafel of tuin), gemaskeerd in het blad. */}
-      <p
-        data-placeholder="hero-foto"
-        className="absolute bottom-[14vw] left-1/2 sm:bottom-[10vw] max-w-[16ch] -translate-x-1/2 text-center text-[14px] leading-snug text-ivory/80 lg:top-[55%] lg:bottom-auto lg:left-[78%] lg:-translate-y-1/2"
-      >
-        Foto volgt: beeld uit de banner van Royal
-      </p>
+      {!isProduction && (
+        <p
+          data-photo-placeholder
+          className="absolute bottom-[14vw] left-1/2 max-w-[16ch] -translate-x-1/2 text-center text-[14px] leading-snug text-ivory/80 sm:bottom-[10vw] lg:top-[55%] lg:bottom-auto lg:left-[78%] lg:-translate-y-1/2"
+        >
+          Foto volgt: beeld uit de banner van Royal
+        </p>
+      )}
       <div
         className="pointer-events-none absolute inset-3 border border-gold-accent/70 lg:inset-5"
         aria-hidden="true"

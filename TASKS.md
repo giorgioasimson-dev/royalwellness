@@ -8,14 +8,22 @@ Laatst bijgewerkt: 20 oktober 2026
 - [ ] 21st MCP: pas na eigen account en API-sleutel (sleutel nooit in dit project).
 - [ ] Optioneel: `docs/DESIGN_SYSTEM.md` omzetten naar een eigen `DESIGN.md` voor Royal.
 
-## Nu: de homepage bouwen
-Volgorde (zie `docs/DESIGN_SYSTEM.md` voor details):
-1. Project initialiseren (Next.js + TypeScript + Tailwind) en tokens instellen.
-2. Lopende balk bovenaan: "Welkom in your Royal Wellness Lounge" + link "Boek je afspraak" (WhatsApp).
-3. Header: logo links, navigatie rechts met dropdowns (Behandelingen, Prijzen, Over ons, Adres/Contact).
-4. Hero in de stijl van de banner (groen, goud kader, "We make a different you"), echte HTML-tekst.
-5. Overige homepagesecties met gemarkeerde placeholders.
-6. Representatieve behandelpagina, daarna de rest.
+## Gebouwd (preview, 20 oktober 2026)
+Ontwerprichting: "one motif" (Taste Skill), het lotusblad uit het logo.
+- [x] Next.js-project (statische export), tokens, lettertypes.
+- [x] Lopende balk, sticky header met dropdowns, mobiel menu en actiebalk.
+- [x] Hero in bannerstijl (fotoplek gemarkeerd), overige homepagesecties.
+- [x] Behandelpagina's (9), behandelingen, prijzen, over ons, contact, 404.
+- [x] Controles: `npm run build` controleert links; in productie (`SITE_ENV=production` of Vercel-productie) faalt de build bij voorbeeldprijzen en placeholders.
+- [x] Beveiligingsheaders in `vercel.json` (CSP lokaal getest); structured data alleen met bevestigde feiten.
+
+## Nog te doen (code)
+- [ ] Repo op privé zetten, dan pushen naar GitHub.
+- [ ] Foto's verwerken zodra ze er zijn (responsieve AVIF/WebP, hero-foto in het lotusblad).
+- [ ] Domein bevestigen → `siteUrl` in `src/config/site.ts`, daarna sitemap, canonical en robots.txt.
+- [ ] Privacypagina, zodra vastligt welke diensten worden gebruikt.
+- [ ] Headerlogo kleiner maken (nu PNG 60 kB) en favicon uit het originele vectorlogo.
+- [ ] Testen op echte telefoons, Safari/Firefox, schermlezer, Lighthouse.
 
 ## Wat Royal / Giorgio nog moet aanleveren
 **Nodig om de homepage te starten**

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TreatmentFacts, treatmentMessage } from "@/components/home/TreatmentList";
-import { ExampleTag, PageHeader, PhotoPlaceholder } from "@/components/ui";
+import { ExampleTag, PageHeader, PhotoPlaceholder, PlaceholderText } from "@/components/ui";
 import { categories, formatPrice, publishedTreatments } from "@/content/treatments";
 import { whatsappUrl } from "@/lib/links";
 
@@ -86,8 +86,12 @@ export default async function TreatmentPage({ params }: PageProps<"/behandelinge
       <div className="container-page grid gap-14 py-[clamp(64px,10vw,160px)] lg:grid-cols-12">
         <div className="lg:col-span-7">
           <p className="max-w-[52ch] text-[17px] lg:text-[20px]">
-            {item.shortDescription ??
-              "De omschrijving van deze behandeling volgt. Royal levert de tekst aan; tot die tijd beantwoorden we je vragen graag via WhatsApp."}
+            {item.shortDescription ?? (
+              <PlaceholderText>
+                De omschrijving van deze behandeling volgt. Royal levert de tekst aan; tot die tijd
+                beantwoorden we je vragen graag via WhatsApp.
+              </PlaceholderText>
+            )}
           </p>
 
           <div className="mt-14 flex flex-col gap-10">

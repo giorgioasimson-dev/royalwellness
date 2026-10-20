@@ -1,3 +1,4 @@
+import { PlaceholderText } from "@/components/ui";
 import { bookingMessage } from "@/config/site";
 import { business } from "@/content/business";
 import { formatPhone, phoneUrl, whatsappUrl } from "@/lib/links";
@@ -20,7 +21,7 @@ export function ContactRows({ className = "mt-[clamp(96px,12vw,200px)]" }: { cla
         `${business.city.value}, ${business.country}`
       ) : (
         <span>
-          {business.country} <span className="text-ivory/60">· plaats volgt</span>
+          {business.country} <PlaceholderText className="text-ivory/60">· plaats volgt</PlaceholderText>
         </span>
       ),
     },
@@ -29,7 +30,7 @@ export function ContactRows({ className = "mt-[clamp(96px,12vw,200px)]" }: { cla
       // PLACEHOLDER: openingstijden zijn nog niet bekend.
       content: (
         <span id="openingstijden">
-          Openingstijden <span className="text-ivory/60">volgen</span>
+          Openingstijden <PlaceholderText className="text-ivory/60">volgen</PlaceholderText>
         </span>
       ),
     },

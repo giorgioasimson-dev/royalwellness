@@ -1,5 +1,15 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { isProduction } from "@/config/env";
+
+/** Tekst die Royal nog moet aanleveren. Blokkeert de productiebuild (zie scripts/check-site.mjs). */
+export function PlaceholderText({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <span data-placeholder="tekst" className={className}>
+      {children}
+    </span>
+  );
+}
 
 export interface Crumb {
   label: string;
@@ -85,16 +95,22 @@ export function PageHeader({
   );
 }
 
-/** Zichtbaar label voor waarden die Royal nog moet bevestigen. */
+/**
+ * Zichtbaar label voor waarden die Royal nog moet bevestigen.
+ * data-placeholder: scripts/check-site.mjs laat een productiebuild falen zolang dit ergens staat.
+ */
 export function ExampleTag({ children = "voorbeeldprijs" }: { children?: ReactNode }) {
   return (
-    <span className="inline-flex items-center rounded-[0_8px_0_8px] bg-surface font-sans tracking-normal px-2 py-0.5 text-[14px] leading-tight font-medium whitespace-nowrap text-text">
+    <span data-placeholder="label" className="inline-flex items-center rounded-[0_8px_0_8px] bg-surface font-sans tracking-normal px-2 py-0.5 text-[14px] leading-tight font-medium whitespace-nowrap text-text">
       {children}
     </span>
   );
 }
 
-/** Plek voor een eigen foto van Royal, in de vorm van het lotusblad. */
+/**
+ * Plek voor een eigen foto van Royal, in de vorm van het lotusblad.
+ * Alleen op previews: een ontbrekende foto blokkeert de livegang niet, de plek verdwijnt dan gewoon.
+ */
 export function PhotoPlaceholder({
   label,
   className = "",
@@ -102,9 +118,10 @@ export function PhotoPlaceholder({
   label: string;
   className?: string;
 }) {
+  if (isProduction) return null;
   return (
     <div
-      data-placeholder="foto"
+      data-photo-placeholder
       role="img"
       aria-label={`Foto volgt: ${label}`}
       className={`flex items-center justify-center bg-green-soft p-6 text-center text-[14px] leading-snug text-ivory/85 ${className}`}

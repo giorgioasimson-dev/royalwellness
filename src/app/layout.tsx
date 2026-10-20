@@ -4,7 +4,10 @@ import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { MobileActionBar } from "@/components/MobileActionBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { isProduction } from "@/config/env";
+import { siteUrl } from "@/config/site";
 import { business } from "@/content/business";
+import { businessJsonLd, jsonForScript } from "@/lib/structured-data";
 import "./globals.css";
 
 // next/font host de lettertypes zelf mee met de build; de browser vraagt niets op bij Google.
@@ -28,7 +31,10 @@ export const metadata: Metadata = {
   },
   description:
     "Royal Wellness Lounge: gezichtsbehandelingen, massage, haarverzorging en meer. Boek je afspraak via WhatsApp.",
-  robots: { index: false, follow: false }, // preview: niet indexeren tot livegang
+  // Previews nooit indexeren; productie wel.
+  robots: isProduction ? { index: true, follow: true } : { index: false, follow: false },
+  // Deelafbeelding volgt zodra er goedgekeurd beeld is (docs/QUALITY.md).
+  openGraph: { type: "website", locale: "nl_SR", siteName: business.name },
 };
 
 export const viewport: Viewport = {
@@ -52,6 +58,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <SiteFooter />
         <MobileActionBar />
+        <script
+          type="application/ld+json"
+          // Alleen bevestigde bedrijfsgegevens, zie src/lib/structured-data.ts.
+          dangerouslySetInnerHTML={{ __html: jsonForScript(businessJsonLd(business, siteUrl)) }}
+        />
       </body>
     </html>
   );

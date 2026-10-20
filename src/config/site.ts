@@ -18,6 +18,9 @@ export interface NavItem {
   children?: readonly NavLink[];
 }
 
+/** Definitief domein (canonical, sitemap, structured data). null tot Royal het domein bevestigt (TASKS.md). */
+export const siteUrl: string | null = null;
+
 export const bookingMessage =
   "Hallo Royal Wellness Lounge, ik wil graag een afspraak maken.";
 
