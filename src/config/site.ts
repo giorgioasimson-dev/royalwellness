@@ -26,7 +26,9 @@ export const bookingMessage =
 
 export const siteConfig = {
   announcement: {
-    text: "Welkom in your Royal Wellness Lounge",
+    // Engelstalig, bevestigd door Gio (20 okt 2026); "your" wordt in goud getoond.
+    text: { before: "Welcome in ", highlight: "your", after: " Royal Wellness Lounge" },
+    lang: "en",
     action: { label: "Boek je afspraak", message: bookingMessage },
   },
 

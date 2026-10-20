@@ -9,14 +9,19 @@ const REPEAT = 6;
 // Lopende balk: tekst loopt met CSS translateX, pauzeert bij hover/focus en via de knop;
 // bij prefers-reduced-motion staat hij stil (zie globals.css).
 export function AnnouncementBar() {
-  const { text, action } = siteConfig.announcement;
+  const { text, lang, action } = siteConfig.announcement;
+  const fullText = `${text.before}${text.highlight}${text.after}`;
   const [paused, setPaused] = useState(false);
 
   const group = (key: string) => (
     <span className="flex shrink-0 items-center" key={key}>
       {Array.from({ length: REPEAT }, (_, i) => (
         <span key={i} className="flex items-center">
-          <span className="px-6 whitespace-nowrap">{text}</span>
+          <span lang={lang} className="px-6 whitespace-nowrap">
+            {text.before}
+            <span className="font-semibold text-gold-logo">{text.highlight}</span>
+            {text.after}
+          </span>
           <span className="petal-dot text-gold-accent" />
         </span>
       ))}
@@ -28,7 +33,9 @@ export function AnnouncementBar() {
       className="marquee on-dark relative flex h-[var(--bar-h)] items-center bg-brand-green text-[16px] text-ivory"
       data-paused={paused}
     >
-      <p className="sr-only">{text}</p>
+      <p lang={lang} className="sr-only">
+        {fullText}
+      </p>
       <div className="min-w-0 flex-1 overflow-hidden" aria-hidden="true">
         <div className="marquee-track">
           {group("a")}

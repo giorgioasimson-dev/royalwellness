@@ -16,6 +16,7 @@ mkdir -p "$ORIG" "$OUT"
 
 # id | aangeleverd bestand (in <map>) | bijsnijden: "breedte hoogte x y" in pixels van het origineel, of "-"
 # Facebook-posts (snoezel, wimper) worden bijgesneden tot het fotodeel: geen ingebakken tekst of logo.
+# "facial" wordt bijgesneden boven de zwarte balk in de aangeleverde foto.
 PHOTOS='slide-1|Royal slide 1.png|-
 slide-2|Royal slide 2.png|-
 slide-3|Royal3.jpg|-
@@ -25,7 +26,14 @@ haar-krullen|Royal Banner.jpg|-
 snoezeluurtje|Royal snoezel uurtje.jpg|1092 1092 806 180
 wimperextensions|Royal Wimper extension.jpg|1166 1166 477 424
 lash-lift|Royal lash lift.jpg|-
-wenkbrauwen|Royal Eye BROWS.jpg|-'
+wenkbrauwen|Royal Eye BROWS.jpg|-
+massage-rug|Royal massage rug.webp|-
+massage-handen|Royal massage handen.jpg|-
+groen-masker|Royal groen masker.jpg|-
+facial-apparaat|Royal apparaat.jpg|-
+voeten|Royal voeten.png|-
+facial|Royal facial.jpg|334 330 1 1
+huid|Royal huid.jpg|-'
 
 while IFS='|' read -r id file crop; do
   # 1. Nieuwe aanlevering overnemen (een bestaand origineel met dit id wordt vervangen).
@@ -43,7 +51,7 @@ while IFS='|' read -r id file crop; do
     read -r w h x y <<<"$crop"
     sips -c "$h" "$w" --cropOffset "$y" "$x" "$work" --out "$work" >/dev/null
   fi
-  rm -f "$OUT/$id"-*.jpg
+  rm -f "$OUT/$id"-480.jpg "$OUT/$id"-800.jpg "$OUT/$id"-1200.jpg
   # Verkleinen, mild verbeteren (contrast/kleur/verscherpen) en opslaan: zie scripts/enhance_photo.py.
   python3 "$ROOT/scripts/enhance_photo.py" "$work" "$OUT/$id" 480 800 1200
   dims=$(sips -g pixelWidth -g pixelHeight "$OUT/$id-1200.jpg" | awk '/pixel/{printf "%s ", $2}')

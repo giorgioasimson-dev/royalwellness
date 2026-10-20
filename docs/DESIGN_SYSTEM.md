@@ -32,7 +32,7 @@ Spacing: 4, 8, 12, 16, 24, 32, 48, 64, 96 px. Hoekradius 8 px (knoppen), 12 px (
 
 ## Onderdeel 1 — Lopende balk (announcement bar)
 Allereerste element bovenaan elke pagina.
-- Inhoud (config, niet hard gecodeerd): "Welkom in your Royal Wellness Lounge" gevolgd door de actie "Boek je afspraak". Tekst bevestigd door Gio (20 okt 2026): "your" is bewust.
+- Inhoud (config, niet hard gecodeerd): "Welcome in your Royal Wellness Lounge" (Engels, "your" in goud) gevolgd door de actie "Boek je afspraak". Tekst bevestigd door Gio (20 okt 2026).
 - "Boek je afspraak" opent WhatsApp met voorgevuld bericht (nooit automatisch verzonden). Staat de Fresha-schakelaar aan, dan mag dit later naar boekingsoptie veranderen.
 - Stijl: `brand-green` achtergrond, ivoor tekst, goud (`gold-accent`) als sierscheiding (bijv. kleine lotus/ruit) tussen herhalingen, actie als pil met ivoor rand. Hoogte circa 40 px.
 - Beweging: tekst loopt rustig van rechts naar links (CSS `translateX`, geen JavaScript nodig), herhaald voor een naadloze lus. Pauzeert bij hover en toetsenbordfocus.

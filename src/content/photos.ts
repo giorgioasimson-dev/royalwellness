@@ -31,6 +31,14 @@ export const photos = {
   wimperextensions: photo("wimperextensions", 1166, 1166, "Close-up van een oog met wimperextensions"),
   lashLift: photo("lash-lift", 1080, 1080, "Voor en na een lash lift: links de natuurlijke wimpers, rechts gelift"),
   wenkbrauwen: photo("wenkbrauwen", 960, 960, "Close-up van een wenkbrauw na de behandeling"),
+  // Aangeleverd door Giorgio op 20 okt 2026 voor de behandelingen zonder foto. Herkomst/gebruiksrecht nog bevestigen.
+  massageRug: photo("massage-rug", 799, 666, "Rugmassage: handen van de masseur op de rug"),
+  massageHanden: photo("massage-handen", 556, 365, "Massage met olie op de rug"),
+  groenMasker: photo("groen-masker", 1610, 1827, "Een groen gezichtsmasker wordt aangebracht", "50% 35%"),
+  facialApparaat: photo("facial-apparaat", 724, 483, "Gezichtsbehandeling met een apparaatje op de wang", "45% 50%"),
+  voeten: photo("voeten", 502, 500, "Voeten bij een schaal met bloemen en een kaarsje"),
+  facial: photo("facial", 334, 330, "Ontspannen gezicht tijdens een gezichtsbehandeling"),
+  huid: photo("huid", 702, 960, "Huid van de wang van dichtbij", "50% 40%"),
 } satisfies Record<string, Photo>;
 
 export type PhotoKey = keyof typeof photos;
