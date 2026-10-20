@@ -28,8 +28,8 @@ function LotusMark() {
 export function Hero() {
   const place = business.city.status === "verified" ? ` in ${business.city.value}` : "";
   return (
-    <section aria-labelledby="hero-title" className="bg-brand-green p-3 lg:p-5">
-      <div className="grid overflow-hidden border border-gold-accent/80 bg-ivory text-text lg:min-h-[calc(100svh-var(--bar-h)-var(--header-h)-40px)] lg:grid-cols-2">
+    <section aria-labelledby="hero-title" className="bg-brand-green p-3 lg:px-5 lg:pt-2 lg:pb-5">
+      <div className="grid overflow-hidden border border-gold-accent/80 bg-ivory text-text lg:min-h-[calc(100svh-var(--bar-h)-var(--header-h)-28px)] lg:grid-cols-2">
         <div className="flex flex-col justify-center px-5 pt-12 pb-10 sm:px-10 lg:py-20 lg:pr-12 lg:pl-[max(48px,calc((100vw-1200px)/2))]">
           <p
             lang="en"
