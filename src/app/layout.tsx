@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { MobileActionBar } from "@/components/MobileActionBar";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -11,17 +11,19 @@ import { business } from "@/content/business";
 import { businessJsonLd, jsonForScript } from "@/lib/structured-data";
 import "./globals.css";
 
-// next/font host de lettertypes zelf mee met de build; de browser vraagt niets op bij Google.
-const cormorant = Cormorant_Garamond({
+// Lettertypes zelf gehost in src/app/fonts (SIL Open Font License; Latijnse subset, variabel).
+// Geen verzoek naar Google, ook niet tijdens de build (next/font/google faalde daar met Turbopack).
+const cormorant = localFont({
+  src: "./fonts/cormorant-garamond-500-600-latin.woff2",
+  weight: "500 600",
   variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["500", "600"],
   display: "swap",
 });
 
-const inter = Inter({
+const inter = localFont({
+  src: "./fonts/inter-400-700-latin.woff2",
+  weight: "400 700",
   variable: "--font-inter",
-  subsets: ["latin"],
   display: "swap",
 });
 

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Verwerk de foto's van Royal: originelen in assets/photos/<id>.<ext>, webversies in public/photos/.
-# Alleen macOS `sips` (geen extra pakketten). Uitvoer: JPEG (kwaliteit "low", visueel gecontroleerd)
-# in 480/800/1200 px breed, nooit groter dan het origineel.
+# Gereedschap: macOS `sips` (omzetten, bijsnijden) en Python met Pillow (verkleinen, mild verbeteren, opslaan;
+# scripts/enhance_photo.py). Uitvoer: JPEG (kwaliteit 72) in 480/800/1200 px breed, nooit groter dan het origineel.
 #
 # Gebruik:
 #   scripts/process-photos.sh              # webversies opnieuw maken uit assets/photos/
@@ -43,12 +43,9 @@ while IFS='|' read -r id file crop; do
     read -r w h x y <<<"$crop"
     sips -c "$h" "$w" --cropOffset "$y" "$x" "$work" --out "$work" >/dev/null
   fi
-  srcw=$(sips -g pixelWidth "$work" | awk '/pixelWidth/{print $2}')
   rm -f "$OUT/$id"-*.jpg
-  for target in 480 800 1200; do
-    w=$(( target < srcw ? target : srcw ))
-    sips -s format jpeg -s formatOptions low --resampleWidth "$w" "$work" --out "$OUT/$id-$target.jpg" >/dev/null
-  done
+  # Verkleinen, mild verbeteren (contrast/kleur/verscherpen) en opslaan: zie scripts/enhance_photo.py.
+  python3 "$ROOT/scripts/enhance_photo.py" "$work" "$OUT/$id" 480 800 1200
   dims=$(sips -g pixelWidth -g pixelHeight "$OUT/$id-1200.jpg" | awk '/pixel/{printf "%s ", $2}')
   echo "$id: ${dims}($(du -k "$OUT/$id-800.jpg" | cut -f1) kB @800)"
 done <<<"$PHOTOS"
