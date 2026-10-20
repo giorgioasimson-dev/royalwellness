@@ -65,8 +65,14 @@ export default function PricesPage() {
                         </td>
                         <td className="py-4 text-right tabular-nums">
                           <span className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
-                            {price && isExampleValue(t.priceStatus) && <ExampleTag />}
-                            <span className="whitespace-nowrap">{price ?? "Op aanvraag"}</span>
+                            {t.priceMode === "unconfirmed" ? (
+                              <ExampleTag>prijs volgt</ExampleTag>
+                            ) : (
+                              <>
+                                {price && isExampleValue(t.priceStatus) && <ExampleTag />}
+                                <span className="whitespace-nowrap">{price ?? "Op aanvraag"}</span>
+                              </>
+                            )}
                           </span>
                         </td>
                       </tr>

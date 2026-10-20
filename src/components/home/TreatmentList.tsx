@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Photo, petalFrame } from "@/components/Photo";
 import { ExampleTag, SectionTitle } from "@/components/ui";
 import {
   categories,
@@ -25,7 +26,9 @@ export function TreatmentFacts({ item }: { item: Treatment }) {
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[16px]">
       {item.durationMinutes !== null && <span>{item.durationMinutes} min</span>}
-      {price && isExampleValue(item.priceStatus) ? (
+      {item.priceMode === "unconfirmed" ? (
+        <ExampleTag>prijs en duur volgen</ExampleTag>
+      ) : price && isExampleValue(item.priceStatus) ? (
         <ExampleTag />
       ) : (
         isExampleValue(item.durationStatus) && <ExampleTag>voorbeeldduur</ExampleTag>
@@ -38,7 +41,7 @@ export const treatmentMessage = (name: string) =>
   `Hallo Royal Wellness Lounge, ik wil graag een afspraak maken voor: ${name}.`;
 
 // Blueprint "Two-column menu, photo bullets": per categorie een kop met aantal, items in twee kolommen,
-// links van elk item een lotusblad waar later een eigen foto van de behandeling in komt.
+// links van elk item een lotusblad met de foto van de behandeling (decoratief: alt="", de naam staat ernaast).
 // variant "home": sectie met eigen h2. variant "page": de pagina heeft al een h1, categorieën zijn h2.
 export function TreatmentList({ variant = "home" }: { variant?: "home" | "page" }) {
   const groups = categories
@@ -79,11 +82,20 @@ export function TreatmentList({ variant = "home" }: { variant?: "home" | "page" 
               const price = formatPrice(item);
               return (
                 <li key={item.id} className="flex gap-5">
-                  <span
-                    aria-hidden="true"
-                    className="mt-1 h-13 w-13 shrink-0 bg-surface lg:h-16 lg:w-16"
-                    style={{ borderRadius: "0 50% 0 50%" }}
-                  />
+                  {item.image ? (
+                    <Photo
+                      photo={{ ...item.image, alt: "" }}
+                      sizes="64px"
+                      className="mt-1 h-13 w-13 shrink-0 lg:h-16 lg:w-16"
+                      style={petalFrame}
+                    />
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className="mt-1 h-13 w-13 shrink-0 bg-surface lg:h-16 lg:w-16"
+                      style={petalFrame}
+                    />
+                  )}
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline justify-between gap-4">
                       <ItemHeading className="text-[17px] leading-snug font-semibold">

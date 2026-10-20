@@ -28,7 +28,7 @@ const items: Item[] = [
   {
     tab: "Adres",
     q: "Waar vind ik Royal Wellness Lounge?",
-    a: `Aan de ${business.address.value}. Een routebeschrijving volgt.`,
+    a: `Aan de ${business.address.value}${business.city.value ? ` in ${business.city.value}` : ""}. Een routebeschrijving volgt.`,
     placeholder: true, // routebeschrijving en kaartpin nog aanleveren
   },
   {

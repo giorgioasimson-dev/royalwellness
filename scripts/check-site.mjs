@@ -54,6 +54,17 @@ for (const [file, html] of pages) {
     }
   }
 
+  // Lokale afbeeldingen (src en srcset) moeten bestaan.
+  for (const [, attr, value] of html.matchAll(/\s(src|srcSet|srcset)="([^"]+)"/g)) {
+    const urls = attr === "src" ? [value] : value.split(",").map((part) => part.trim().split(/\s+/)[0]);
+    for (const url of urls) {
+      if (!url.startsWith("/") || url.startsWith("/_next/")) continue;
+      if (!existsSync(join(root, decodeURIComponent(url.split("?")[0])))) {
+        problems.push(`${rel(file)}: bestand ontbreekt ${url}`);
+      }
+    }
+  }
+
   for (const [tag] of html.matchAll(/<a\b[^>]*href="https?:\/\/[^"]*"[^>]*>/g)) {
     if (!/rel="[^"]*noopener[^"]*noreferrer[^"]*"/.test(tag)) {
       problems.push(`${rel(file)}: externe link zonder rel="noopener noreferrer": ${tag.slice(0, 120)}`);

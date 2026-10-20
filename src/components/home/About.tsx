@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { ExampleTag, PhotoPlaceholder, SectionTitle } from "@/components/ui";
+import { Photo, petalFrame } from "@/components/Photo";
+import { ExampleTag, SectionTitle } from "@/components/ui";
+import { photos } from "@/content/photos";
 
 // Blueprint "Inset panel, shaped portrait". Teksten zijn placeholders tot Royal het verhaal aanlevert.
 export function About() {
@@ -38,9 +40,11 @@ export function About() {
           </div>
         </div>
         <div className="container-page mt-14 lg:-mt-40">
-          <PhotoPlaceholder
-            label="de eigenaresse of de salon"
+          <Photo
+            photo={photos.eigenaresse}
+            sizes="(min-width: 1024px) 34vw, 78vw"
             className="mb-[-18%] aspect-[4/5] w-[78vw] max-w-[460px] lg:w-[34vw]"
+            style={petalFrame}
           />
         </div>
       </div>

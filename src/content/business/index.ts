@@ -34,10 +34,9 @@ export const business: Business = {
     checkedAt: "2026-10-20",
   },
   city: {
-    // Facebook zegt Paramaribo, Fresha zegt Wanica. Royal kiest.
-    value: null,
-    status: "unconfirmed",
-    source: "Facebook / Fresha (tegenstrijdig)",
+    value: "Wanica",
+    status: "verified",
+    source: "Bevestigd door Giorgio (Facebook noemt Paramaribo)",
     checkedAt: "2026-10-20",
   },
   country: "Suriname",

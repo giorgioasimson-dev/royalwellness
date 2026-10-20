@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TreatmentFacts, treatmentMessage } from "@/components/home/TreatmentList";
+import { Photo, petalFrame } from "@/components/Photo";
 import { ExampleTag, PageHeader, PhotoPlaceholder, PlaceholderText } from "@/components/ui";
 import { categories, formatPrice, publishedTreatments } from "@/content/treatments";
 import { whatsappUrl } from "@/lib/links";
@@ -56,7 +57,17 @@ export default async function TreatmentPage({ params }: PageProps<"/behandelinge
         ]}
         intro={`${category?.kind ?? "Behandeling"} bij Royal Wellness Lounge. Je boekt via WhatsApp; je afspraak staat vast zodra Royal hem bevestigt.`}
         aside={
-          <PhotoPlaceholder label={item.name} className="aspect-[4/5] w-full max-w-[400px] bg-[#4f6345]!" />
+          item.image ? (
+            <Photo
+              photo={item.image}
+              priority
+              sizes="(min-width: 1024px) 30vw, 0px"
+              className="aspect-[4/5] w-full max-w-[400px]"
+              style={petalFrame}
+            />
+          ) : (
+            <PhotoPlaceholder label={item.name} className="aspect-[4/5] w-full max-w-[400px] bg-[#4f6345]!" />
+          )
         }
       >
         <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5">
@@ -113,7 +124,16 @@ export default async function TreatmentPage({ params }: PageProps<"/behandelinge
         </div>
 
         <aside className="flex flex-col gap-10 lg:col-span-4 lg:col-start-9">
-          <PhotoPlaceholder label={item.name} className="aspect-[4/5] w-full max-w-[420px] lg:hidden" />
+          {item.image ? (
+            <Photo
+              photo={item.image}
+              sizes="90vw"
+              className="aspect-[4/5] w-full max-w-[420px] lg:hidden"
+              style={petalFrame}
+            />
+          ) : (
+            <PhotoPlaceholder label={item.name} className="aspect-[4/5] w-full max-w-[420px] lg:hidden" />
+          )}
           <div className="reveal bg-surface p-6 lg:sticky lg:top-[calc(var(--header-h)+24px)] lg:p-8">
             <p className="text-[17px] font-semibold">Zin in {item.name}?</p>
             <p className="mt-2 text-[16px]">Het bericht staat klaar in WhatsApp; jij verstuurt het zelf.</p>

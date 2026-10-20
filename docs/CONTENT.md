@@ -42,6 +42,10 @@ FAQ staat op contact- en behandelpagina's. Geen aparte galerij of arrangementenp
 | The Crown Curl Treatment | Videotitel (feb 2026), bericht 20 september | Inhoud, varianten, prijs, duur |
 | Haarkleuring met Finnley's | Videotitel en foto | Varianten en prijsbepaling |
 | Paraffinebehandeling handen/voeten | Facebookbericht | Beschikbaarheid, prijs, duur |
+| Snoezeluurtje | Post en foto van Royal (okt 2026) | Inhoud, prijs, duur |
+| Wimperextensions | Post en foto van Royal (okt 2026) | Prijs, duur, varianten |
+| Lash lift | Foto van Royal (okt 2026) | Prijs, duur |
+| Wenkbrauwbehandeling | Foto van Royal (okt 2026) | Welke behandeling precies (verven, henna, microblading?), prijs, duur |
 | Cadeaubon | Poster in album | Actueel? bedragen, geldigheid, bestellen |
 | *Complete pedicure (kandidaat)* | Eén TikTok-fragment noemt SRD 600 | Niet publiceren zonder bevestiging |
 | *Microneedling (kandidaat)* | Zoekfragment | Idem; huidclaims alleen op aanwijzing van de behandelaar |
@@ -72,7 +76,7 @@ Alle duren zijn verzonnen. Omschrijvingen: placeholdertekst, geen verzonnen clai
 | Telefoon / WhatsApp | +597 888-0708 (bellen, bevestigd); +597 754-7357 (WhatsApp, bevestigd) | Bevestigd door Gio, 20 okt 2026 |
 | E-mail | info@royalwellnesslounge.com | Mailbox actief? |
 | Adres | Commissaris Weythingweg 565A | Controleren + kaartpin |
-| Plaats | Facebook: Paramaribo; Fresha-vermelding: Wanica | Eén officiële naam kiezen |
+| Plaats | Wanica (bevestigd door Gio, 20 okt 2026; Facebook noemt Paramaribo) | Facebook-vermelding eventueel laten aanpassen |
 | Openingstijden | Niet gevonden | Aanleveren |
 | Reviews | 3 Facebook-reviews, onleesbaar | Bron, datum, toestemming |
 

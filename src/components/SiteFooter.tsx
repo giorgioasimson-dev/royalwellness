@@ -56,6 +56,11 @@ export function SiteFooter() {
           <address className="col-span-2 flex flex-col gap-2 text-[16px] not-italic lg:col-span-4 lg:col-start-9">
             <span className="font-semibold">{business.name}</span>
             <span>{business.address.value}</span>
+            {business.city.value && (
+              <span>
+                {business.city.value}, {business.country}
+              </span>
+            )}
             <a href={whatsappUrl(bookingMessage)} target="_blank" rel="noopener noreferrer" className="hover:text-gold-logo">
               WhatsApp {formatPhone(business.whatsapp.value)}
             </a>

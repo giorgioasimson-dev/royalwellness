@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { Photo, petalFrame } from "@/components/Photo";
 import { ExampleTag, PageHeader, PhotoPlaceholder } from "@/components/ui";
+import { photos } from "@/content/photos";
 import { bookingMessage } from "@/config/site";
 import { whatsappUrl } from "@/lib/links";
 
@@ -15,12 +17,14 @@ const blocks = [
     title: "Ons verhaal",
     text: "Hier komt het verhaal van de eigenaresse van Royal Wellness Lounge: hoe het begon, waar ze voor staat en wat je bij Royal kunt verwachten.",
     photo: "de eigenaresse",
+    image: photos.eigenaresse,
   },
   {
     id: "team",
     title: "Het team",
     text: "Hier komen de mensen die je behandelen, met hun specialisaties. Namen en foto's volgen zodra Royal bevestigt wat gepubliceerd mag worden.",
     photo: "het team",
+    image: undefined,
   },
 ];
 
@@ -53,7 +57,16 @@ export default function AboutPage() {
               <p className="mt-3 max-w-[52ch] text-[17px] lg:text-[20px]">{b.text}</p>
             </div>
             <div className={`lg:col-span-5 ${i % 2 ? "lg:order-1" : "lg:col-start-8"}`}>
-              <PhotoPlaceholder label={b.photo} className="aspect-[4/5] w-full max-w-[420px]" />
+              {b.image ? (
+                <Photo
+                  photo={b.image}
+                  sizes="(min-width: 1024px) 34vw, 90vw"
+                  className="aspect-[4/5] w-full max-w-[420px]"
+                  style={petalFrame}
+                />
+              ) : (
+                <PhotoPlaceholder label={b.photo} className="aspect-[4/5] w-full max-w-[420px]" />
+              )}
             </div>
           </section>
         ))}

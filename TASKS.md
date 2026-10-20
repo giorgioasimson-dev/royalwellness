@@ -20,7 +20,10 @@ Ontwerprichting: "one motif" (Taste Skill), het lotusblad uit het logo.
 ## Nog te doen (code)
 - [x] Repo op privé gezet (20 okt 2026).
 - [ ] Pushen naar GitHub (eerste push door Giorgio; `git push -u origin main`).
-- [ ] Foto's verwerken zodra ze er zijn (responsieve AVIF/WebP, hero-foto in het lotusblad).
+- [x] Foto's verwerkt (20 okt 2026): hero-slideshow (Royal1-3), eigenaresse, behandelfoto's. Script: `scripts/process-photos.sh <map>`.
+- [ ] Optioneel: WebP/AVIF (vraagt een extra pakket, bv. sharp; nu JPEG via sips).
+- [ ] Foto's van het team en van de overige behandelingen.
+- [ ] Royal1, Royal Banner en Royal lash lift dragen een ander logo (boeddha): herkomst en gebruiksrecht bevestigen.
 - [ ] Domein bevestigen → `siteUrl` in `src/config/site.ts`, daarna sitemap, canonical en robots.txt.
 - [ ] Privacypagina, zodra vastligt welke diensten worden gebruikt.
 - [ ] Headerlogo kleiner maken (nu PNG 60 kB) en favicon uit het originele vectorlogo.

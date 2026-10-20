@@ -37,6 +37,7 @@ export const siteConfig = {
       href: "/behandelingen/",
       children: [
         { label: "Gezicht", href: "/behandelingen/#gezicht" },
+        { label: "Wimpers & wenkbrauwen", href: "/behandelingen/#wimpers-wenkbrauwen" },
         { label: "Massage & lichaam", href: "/behandelingen/#massage-lichaam" },
         { label: "Haar", href: "/behandelingen/#haar" },
         { label: "Handen & voeten", href: "/behandelingen/#handen-voeten" },
