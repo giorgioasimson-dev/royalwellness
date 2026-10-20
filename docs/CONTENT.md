@@ -23,7 +23,7 @@ FAQ staat op contact- en behandelpagina's. Geen aparte galerij of arrangementenp
 | Paginatype | Health/beauty, 3K volgers | Gezien |
 | Reviews | "Not yet rated (3 reviews)" | Inhoud niet leesbaar zonder login |
 | Adres | Commissaris Weythingweg 565A, Paramaribo, Suriname | Gezien |
-| Telefoon / WhatsApp | +597 888-0708 (telefoon, Facebook); +597 754-7357 = WhatsApp (bevestigd) | Royal bevestigt nog of 888-0708 als belnummer blijft |
+| Telefoon / WhatsApp | +597 888-0708 (bellen, bevestigd); +597 754-7357 = WhatsApp (bevestigd) | Bevestigd door Gio, 20 okt 2026 |
 | E-mail | info@royalwellnesslounge.com | Gezien |
 | Instagram | royalwellnesslounge | Niet bekeken |
 | Openingstijden | Alleen "Closed now" | **Open** |
@@ -69,7 +69,7 @@ Alle duren zijn verzonnen. Omschrijvingen: placeholdertekst, geen verzonnen clai
 | Gegeven | Werkbasis | Actie |
 | --- | --- | --- |
 | Naam | Royal Wellness Lounge | Spelling uit logo |
-| Telefoon / WhatsApp | +597 888-0708 (bellen, bovenaan op Facebook); +597 754-7357 (WhatsApp, bevestigd) | Belnummer nog door Royal te bevestigen |
+| Telefoon / WhatsApp | +597 888-0708 (bellen, bevestigd); +597 754-7357 (WhatsApp, bevestigd) | Bevestigd door Gio, 20 okt 2026 |
 | E-mail | info@royalwellnesslounge.com | Mailbox actief? |
 | Adres | Commissaris Weythingweg 565A | Controleren + kaartpin |
 | Plaats | Facebook: Paramaribo; Fresha-vermelding: Wanica | Eén officiële naam kiezen |

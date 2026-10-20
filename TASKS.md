@@ -18,7 +18,8 @@ Ontwerprichting: "one motif" (Taste Skill), het lotusblad uit het logo.
 - [x] Beveiligingsheaders in `vercel.json` (CSP lokaal getest); structured data alleen met bevestigde feiten.
 
 ## Nog te doen (code)
-- [ ] Repo op privé zetten, dan pushen naar GitHub.
+- [x] Repo op privé gezet (20 okt 2026).
+- [ ] Pushen naar GitHub (eerste push door Giorgio; `git push -u origin main`).
 - [ ] Foto's verwerken zodra ze er zijn (responsieve AVIF/WebP, hero-foto in het lotusblad).
 - [ ] Domein bevestigen → `siteUrl` in `src/config/site.ts`, daarna sitemap, canonical en robots.txt.
 - [ ] Privacypagina, zodra vastligt welke diensten worden gebruikt.

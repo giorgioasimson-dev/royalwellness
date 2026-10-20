@@ -70,14 +70,6 @@ export function SiteFooter() {
             © {new Date().getFullYear()} {business.name}
             {!isProduction && " · Voorbeeldversie: prijzen, duur en teksten zijn nog niet bevestigd."}
           </p>
-          <a
-            href={whatsappUrl(bookingMessage)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-petal btn-gold"
-          >
-            Boek je afspraak
-          </a>
         </div>
       </div>
     </footer>

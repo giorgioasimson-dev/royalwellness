@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ContactRows } from "@/components/home/ContactRows";
+import { ContactInfo } from "@/components/ContactInfo";
 import { Faq } from "@/components/home/Faq";
 import { PageHeader } from "@/components/ui";
 
@@ -16,10 +16,8 @@ export default function ContactPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "Adres & contact" }]}
         intro="Boeken en vragen gaan het snelst via WhatsApp. Bellen kan ook."
       />
-      <ContactRows className="mt-0" />
-      <div className="pt-[clamp(96px,12vw,200px)]">
-        <Faq />
-      </div>
+      <ContactInfo />
+      <Faq />
     </>
   );
 }

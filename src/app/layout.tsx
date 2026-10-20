@@ -4,6 +4,7 @@ import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { MobileActionBar } from "@/components/MobileActionBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { isProduction } from "@/config/env";
 import { siteUrl } from "@/config/site";
 import { business } from "@/content/business";
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <SiteFooter />
         <MobileActionBar />
+        <WhatsAppFloat />
         <script
           type="application/ld+json"
           // Alleen bevestigde bedrijfsgegevens, zie src/lib/structured-data.ts.

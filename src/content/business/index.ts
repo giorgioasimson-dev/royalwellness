@@ -43,8 +43,8 @@ export const business: Business = {
   country: "Suriname",
   phone: {
     value: "+5978880708",
-    status: "unconfirmed",
-    source: "Facebook-pagina",
+    status: "verified",
+    source: "Bevestigd door Giorgio (ook op Facebook)",
     checkedAt: "2026-10-20",
   },
   whatsapp: {
