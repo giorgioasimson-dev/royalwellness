@@ -1,0 +1,15 @@
+# Tooling-uitvoer (kan inloggegevens of screenshots bevatten)
+.playwright-cli/
+.playwright/
+.taste-skill/
+
+# Lokale instellingen en systeembestanden
+.DS_Store
+.claude/settings.local.json
+
+# Next.js / Node
+node_modules/
+.next/
+
+# Omgevingsvariabelen en geheimen
+.env*
