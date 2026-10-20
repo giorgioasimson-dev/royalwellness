@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Photo, petalFrame } from "@/components/Photo";
+import { Photo } from "@/components/Photo";
 import { heroSlides } from "@/content/photos";
 
 const INTERVAL = 6000;
 
-// Slideshow van Royals eigen foto's in het lotusblad.
+// Slideshow van Royals eigen foto's in het grote lotusblad van de hero (dezelfde vorm en plek als het blad,
+// zie .hero-petal in globals.css). Het blad is een gedraaid vierkant; de foto's draaien binnenin terug.
 // Pauzeert bij hover/focus en via de knop; bij prefers-reduced-motion wisselt hij niet vanzelf.
 // Zonder JavaScript staat de eerste foto er gewoon.
-export function HeroSlideshow({ className = "" }: { className?: string }) {
+export function HeroSlideshow() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -38,7 +39,7 @@ export function HeroSlideshow({ className = "" }: { className?: string }) {
       role="group"
       aria-roledescription="diavoorstelling"
       aria-label="Foto's van Royal Wellness Lounge"
-      className={className}
+      className="pointer-events-none absolute inset-0"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setHovered(true)}
@@ -46,25 +47,28 @@ export function HeroSlideshow({ className = "" }: { className?: string }) {
         if (!rootRef.current?.contains(e.relatedTarget as Node)) setHovered(false);
       }}
     >
-      <div className="relative h-full w-full overflow-hidden bg-green-soft" style={petalFrame}>
-        {heroSlides.map((slide, i) => (
-          <div
-            key={slide.id}
-            aria-hidden={i !== index}
-            className="absolute inset-0 transition-opacity duration-1000 ease-out"
-            style={{ opacity: i === index ? 1 : 0 }}
-          >
-            <Photo
-              photo={slide}
-              priority={i === 0}
-              sizes="(min-width: 1024px) 34vw, 72vw"
-              className={`h-full w-full ${i === index && !reduced ? "slide-drift" : ""}`}
-            />
-          </div>
-        ))}
+      <div className="hero-petal pointer-events-auto overflow-hidden">
+        {/* Teruggedraaid fotovlak (ca. 4:5), iets breder dan het blad (0,59 × zijde), zodat je het grootste deel van de foto ziet. */}
+        <div className="absolute top-1/2 left-1/2 h-[141.42%] w-[90%] -translate-x-1/2 lg:h-[112%] -translate-y-1/2 -rotate-45">
+          {heroSlides.map((slide, i) => (
+            <div
+              key={slide.id}
+              aria-hidden={i !== index}
+              className="absolute inset-0 transition-opacity duration-1000 ease-out"
+              style={{ opacity: i === index ? 1 : 0 }}
+            >
+              <Photo
+                photo={slide}
+                priority={i === 0}
+                sizes="(min-width: 1024px) 60vh, 100vw"
+                className={`h-full w-full ${i === index && !reduced ? "slide-drift" : ""}`}
+              />
+            </div>
+          ))}
+        </div>
       </div>
 
-      <div className="mt-4 flex items-center justify-center gap-1">
+      <div className="hero-slide-controls pointer-events-auto absolute flex items-center gap-1 rounded-full bg-brand-green/85 px-2">
         <button
           type="button"
           onClick={() => setPaused((p) => !p)}
@@ -88,7 +92,7 @@ export function HeroSlideshow({ className = "" }: { className?: string }) {
             <span
               aria-hidden="true"
               className={`block h-2.5 w-2.5 rotate-45 transition-colors duration-200 ${
-                i === index ? "bg-gold-logo" : "bg-ivory/40"
+                i === index ? "bg-gold-logo" : "bg-ivory/50"
               }`}
               style={{ borderRadius: "0 100% 0 100%" }}
             />

@@ -5,23 +5,23 @@ import { business } from "@/content/business";
 import { whatsappUrl } from "@/lib/links";
 
 // Hero in de stijl van de banner: groen, dunne gouden rand, de slogan, echte HTML-tekst.
-// Rechts (mobiel: eronder) een slideshow van Royals eigen foto's in de vorm van het lotusblad uit het logo.
+// Rechts (mobiel: eronder) een slideshow van Royals eigen foto's in het grote lotusblad uit het logo.
 export function Hero() {
   const place = business.city.status === "verified" ? ` in ${business.city.value}` : "";
   return (
     <section
       aria-labelledby="hero-title"
-      className="on-dark relative isolate flex min-h-[calc(100svh-var(--bar-h)-var(--header-h))] overflow-hidden bg-brand-green text-ivory lg:items-center"
+      className="on-dark relative isolate flex min-h-[calc(100svh-var(--bar-h)-var(--header-h))] overflow-hidden bg-brand-green pb-[120vw] text-ivory sm:pb-[76vw] lg:items-center lg:pb-0"
     >
-      <div className="hero-petal" aria-hidden="true" />
-      <div className="hero-petal hero-petal--line" aria-hidden="true" />
+      {/* Het grote lotusblad is het fotokader van de slideshow. */}
+      <HeroSlideshow />
       <div
         className="pointer-events-none absolute inset-3 border border-gold-accent/70 lg:inset-5"
         aria-hidden="true"
       />
 
-      <div className="container-page relative grid items-center gap-12 pt-14 pb-16 lg:grid-cols-12 lg:gap-10 lg:py-20">
-        <div className="lg:col-span-7 lg:pl-[4%]">
+      <div className="container-page pointer-events-none relative grid items-center pt-14 pb-10 lg:grid-cols-12 lg:gap-10 lg:py-20">
+        <div className="pointer-events-auto lg:col-span-7 lg:pl-[4%]">
           <p
             lang="en"
             className="rise font-display text-[17px] font-semibold tracking-[0.16em] text-gold-logo uppercase lg:text-[20px]"
@@ -64,8 +64,6 @@ export function Hero() {
             </Link>
           </div>
         </div>
-
-        <HeroSlideshow className="rise mx-auto w-[min(72vw,360px)] [--i:2] lg:col-span-5 lg:col-start-8 lg:w-full lg:max-w-[420px] [&>div:first-child]:aspect-[4/5]" />
       </div>
     </section>
   );
