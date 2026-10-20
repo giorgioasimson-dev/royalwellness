@@ -97,8 +97,8 @@ export function TreatmentList({ variant = "home" }: { variant?: "home" | "page" 
                     />
                   )}
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-baseline justify-between gap-4">
-                      <ItemHeading className="text-[17px] leading-snug font-semibold">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <ItemHeading className="min-w-0 text-[17px] leading-snug font-semibold [overflow-wrap:anywhere]">
                         <Link
                           href={`/behandelingen/${item.slug}/`}
                           className="underline-offset-[5px] transition-colors duration-200 hover:text-brand-green hover:underline"

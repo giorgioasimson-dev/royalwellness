@@ -39,7 +39,8 @@ export function HeroSlideshow() {
       role="group"
       aria-roledescription="diavoorstelling"
       aria-label="Foto's van Royal Wellness Lounge"
-      className="pointer-events-none absolute inset-0"
+      // Mobiel/tablet: eigen vak onder de tekst dat het blad afsnijdt. Desktop: over de hele hero, rechts.
+      className="pointer-events-none relative order-last h-[118vw] w-full shrink-0 overflow-hidden sm:h-[84vw] lg:absolute lg:inset-0 lg:order-none lg:h-auto lg:overflow-visible"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setHovered(true)}

@@ -16,6 +16,7 @@ const eslintConfig = defineConfig([
     ".claude/**",
     ".taste-skill/**",
     ".playwright-cli/**",
+    ".vercel/**",
   ]),
 ]);
 

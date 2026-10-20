@@ -206,10 +206,10 @@ h3 {
   border-radius: 0 100% 0 100%;
   background: var(--color-green-soft);
   transform: rotate(45deg);
-  /* Telefoon: onder de tekst, gecentreerd; midden van het blad op 100% - 45vw, punt onderaan valt weg. */
-  width: 100vw;
-  left: 0;
-  top: calc(100% - 95vw);
+  /* Telefoon: in een eigen vak onder de tekst; bovenpunt precies bovenaan (0,207 × zijde boven het element). */
+  width: 120vw;
+  left: -10vw;
+  top: 24.85vw;
 }
 
 /* Bediening van de slideshow: onderaan het blad. */
@@ -221,9 +221,9 @@ h3 {
 
 @media (min-width: 640px) and (max-width: 1023px) {
   .hero-petal {
-    width: 60vw;
-    left: 20vw;
-    top: calc(100% - 60vw);
+    width: 70vw;
+    left: 15vw;
+    top: 14.5vw;
   }
 }
 

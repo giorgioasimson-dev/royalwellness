@@ -11,7 +11,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="on-dark relative isolate flex min-h-[calc(100svh-var(--bar-h)-var(--header-h))] overflow-hidden bg-brand-green pb-[120vw] text-ivory sm:pb-[76vw] lg:items-center lg:pb-0"
+      className="on-dark relative isolate flex flex-col overflow-hidden bg-brand-green text-ivory lg:min-h-[calc(100svh-var(--bar-h)-var(--header-h))] lg:flex-row lg:items-center"
     >
       {/* Het grote lotusblad is het fotokader van de slideshow. */}
       <HeroSlideshow />
@@ -20,7 +20,7 @@ export function Hero() {
         aria-hidden="true"
       />
 
-      <div className="container-page pointer-events-none relative grid items-center pt-14 pb-10 lg:grid-cols-12 lg:gap-10 lg:py-20">
+      <div className="container-page pointer-events-none relative grid items-center pt-10 pb-8 lg:grid-cols-12 lg:gap-10 lg:py-20">
         <div className="pointer-events-auto lg:col-span-7 lg:pl-[4%]">
           <p
             lang="en"
