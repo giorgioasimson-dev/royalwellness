@@ -24,7 +24,7 @@ function LotusMark() {
 }
 
 // Hero: groene rand met dunne gouden lijn (zoals de banner), daarbinnen een licht vlak.
-// Links de tekst, rechts een slideshow van Royals eigen foto's met een ronde hoek linksboven.
+// Links de tekst, rechts een slideshow van Royals eigen foto's met een ronde hoek linksboven (mobiel: foto eerst).
 export function Hero() {
   const place = business.city.status === "verified" ? ` in ${business.city.value}` : "";
   return (
@@ -83,7 +83,7 @@ export function Hero() {
           </div>
         </div>
 
-        <HeroSlideshow className="aspect-[4/5] w-full rounded-tl-[96px] sm:aspect-[4/3] lg:aspect-auto lg:h-full lg:rounded-tl-[min(16vw,240px)]" />
+        <HeroSlideshow className="order-first aspect-[4/5] w-full rounded-tl-[96px] lg:order-none sm:aspect-[4/3] lg:aspect-auto lg:h-full lg:rounded-tl-[min(16vw,240px)]" />
       </div>
     </section>
   );
