@@ -260,6 +260,18 @@ h3 {
   .hero-petal--line {
     animation-delay: 250ms;
   }
+
+  /* Binnenpagina's: het blad in de kop komt rustig op (los van de rotate/translate-utilities). */
+  .page-petal {
+    animation: page-petal-in 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+@keyframes page-petal-in {
+  from {
+    opacity: 0;
+    scale: 0.92;
+  }
 }
 
 /* Entree van secties bij scrollen: pure CSS (scroll-driven). Browsers zonder ondersteuning tonen alles direct. */

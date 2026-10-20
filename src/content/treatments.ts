@@ -23,11 +23,11 @@ export interface Treatment {
   published: boolean;
 }
 
-export const categories: { id: CategoryId; name: string }[] = [
-  { id: "gezicht", name: "Gezicht" },
-  { id: "massage-lichaam", name: "Massage & lichaam" },
-  { id: "haar", name: "Haar" },
-  { id: "handen-voeten", name: "Handen & voeten" },
+export const categories: { id: CategoryId; name: string; kind: string }[] = [
+  { id: "gezicht", name: "Gezicht", kind: "Gezichtsbehandeling" },
+  { id: "massage-lichaam", name: "Massage & lichaam", kind: "Massage- en lichaamsbehandeling" },
+  { id: "haar", name: "Haar", kind: "Haarbehandeling" },
+  { id: "handen-voeten", name: "Handen & voeten", kind: "Behandeling voor handen en voeten" },
 ];
 
 const t = (

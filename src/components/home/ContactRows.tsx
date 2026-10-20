@@ -9,10 +9,10 @@ const row =
 const inner = "container-page flex min-h-[84px] flex-wrap items-end gap-x-4 pb-4 lg:min-h-[150px] lg:pb-7";
 const tones = ["bg-brand-green", "bg-[#34422d]"];
 
-export function ContactRows() {
+export function ContactRows({ className = "mt-[clamp(96px,12vw,200px)]" }: { className?: string }) {
   const rows = [
     { key: "naam", content: business.name },
-    { key: "straat", content: business.address.value },
+    { key: "straat", content: <span id="adres">{business.address.value}</span> },
     {
       key: "plaats",
       // PLACEHOLDER: Paramaribo of Wanica, Royal kiest (TASKS.md).
@@ -60,7 +60,7 @@ export function ContactRows() {
   ];
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="on-dark mt-[clamp(96px,12vw,200px)] text-ivory">
+    <section id="contact" aria-labelledby="contact-title" className={`on-dark text-ivory ${className}`}>
       <h2 id="contact-title" className="sr-only">
         Adres en contact
       </h2>

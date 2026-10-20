@@ -22,7 +22,10 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: `${business.name} | Wellness & haarverzorging`,
+  title: {
+    default: `${business.name} | Wellness & haarverzorging`,
+    template: `%s | ${business.name}`,
+  },
   description:
     "Royal Wellness Lounge: gezichtsbehandelingen, massage, haarverzorging en meer. Boek je afspraak via WhatsApp.",
   robots: { index: false, follow: false }, // preview: niet indexeren tot livegang
