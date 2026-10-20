@@ -53,19 +53,23 @@ FAQ staat op contact- en behandelpagina's. Geen aparte galerij of arrangementenp
 Oude bedragen zijn geen huidige tarieven.
 
 ## Placeholders voor ontwerp en eerste bouw
-Dit zijn **geen echte tarieven**. Elke regel heeft een herkomstvlag.
+Dit zijn **geen echte tarieven**. Elke regel heeft een herkomstvlag. Op 20 okt 2026 op verzoek van Gio verhoogd (× 2,5) en aangevuld voor de vier nieuwe behandelingen.
 
 | Slug | Behandeling | Categorie | Prijs (SRD) | Duur | Herkomst prijs |
 | --- | --- | --- | --- | --- | --- |
-| `full-body-relax-massage` | Full Body Relax Massage | Massage & lichaam | vanaf 650 | 60 min | historical (jul 2023) |
-| `body-balance-therapie` | Body Balance Therapie | Massage & lichaam | 1.450 | 75 min | historical (datum onbekend); duur verzonnen |
-| `royal-facial` | Royal Facial | Gezicht | 950 | 60 min | placeholder (verzonnen) |
-| `korean-glow-treatment` | Korean Glow Treatment | Gezicht | 1.250 | 60 min | placeholder (verzonnen) |
-| `v-lift-treatment` | V Lift Treatment | Gezicht | 1.350 | 60 min | placeholder (verzonnen) |
-| `green-sea-peeling` | Green Sea Peeling | Gezicht | 1.100 | 45 min | placeholder (verzonnen) |
-| `crown-curl-treatment` | The Crown Curl Treatment | Haar | 1.500 | 90 min | placeholder (verzonnen) |
-| `haarkleuring-finnleys` | Haarkleuring met Finnley's | Haar | vanaf 800 | 120 min | placeholder (verzonnen) |
-| `paraffinebehandeling` | Paraffinebehandeling handen/voeten | Handen & voeten | 450 | 30 min | placeholder (verzonnen) |
+| `full-body-relax-massage` | Full Body Relax Massage | Massage & lichaam | vanaf 1.625 | 60 min | placeholder (650 uit jul 2023 × 2,5) |
+| `body-balance-therapie` | Body Balance Therapie | Massage & lichaam | 3.625 | 75 min | placeholder (1.450 × 2,5); duur verzonnen |
+| `royal-facial` | Royal Facial | Gezicht | 2.375 | 60 min | placeholder (verzonnen) |
+| `korean-glow-treatment` | Korean Glow Treatment | Gezicht | 3.125 | 60 min | placeholder (verzonnen) |
+| `v-lift-treatment` | V Lift Treatment | Gezicht | 3.375 | 60 min | placeholder (verzonnen) |
+| `green-sea-peeling` | Green Sea Peeling | Gezicht | 2.750 | 45 min | placeholder (verzonnen) |
+| `snoezeluurtje` | Snoezeluurtje | Gezicht | 2.500 | – | placeholder (verzonnen) |
+| `wimperextensions` | Wimperextensions | Wimpers & wenkbrauwen | 2.250 | – | placeholder (verzonnen) |
+| `lash-lift` | Lash lift | Wimpers & wenkbrauwen | 1.500 | – | placeholder (verzonnen) |
+| `wenkbrauwen` | Wenkbrauwbehandeling | Wimpers & wenkbrauwen | 1.000 | – | placeholder (verzonnen) |
+| `crown-curl-treatment` | The Crown Curl Treatment | Haar | 3.750 | 90 min | placeholder (verzonnen) |
+| `haarkleuring-finnleys` | Haarkleuring met Finnley's | Haar | vanaf 2.000 | 120 min | placeholder (verzonnen) |
+| `paraffinebehandeling` | Paraffinebehandeling handen/voeten | Handen & voeten | 1.125 | 30 min | placeholder (verzonnen) |
 
 Alle duren zijn verzonnen. Omschrijvingen: placeholdertekst, geen verzonnen claims. Regels: zie `AGENTS.md`; vóór livegang vervangt Royal elke waarde of de behandeling wordt verborgen.
 
