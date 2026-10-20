@@ -15,7 +15,7 @@ function Logo({ className }: { className: string }) {
   return (
     <Link href="/" aria-label={`${business.name}, naar home`} className="shrink-0">
       {/* eslint-disable-next-line @next/next/no-img-element -- statische export, vaste afmetingen */}
-      <img src="/brand/rw-logo-gold-320.png" alt="" width={320} height={212} className={className} />
+      <img src="/brand/rw-logo-gold-480.png" alt="" width={480} height={318} className={className} />
     </Link>
   );
 }
@@ -297,7 +297,7 @@ export function SiteHeader() {
   return (
     <header className="on-dark sticky top-0 z-40 bg-brand-green text-ivory">
       <div className="container-page flex h-[var(--header-h)] items-center justify-between">
-        <Logo className="h-14 w-auto lg:h-20" />
+        <Logo className="h-[72px] w-auto lg:h-28" />
         <DesktopNav />
         <MobileNav />
       </div>

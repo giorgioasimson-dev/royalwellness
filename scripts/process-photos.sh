@@ -17,7 +17,7 @@ mkdir -p "$ORIG" "$OUT"
 # id | aangeleverd bestand (in <map>) | bijsnijden: "breedte hoogte x y" in pixels van het origineel, of "-"
 # Facebook-posts (snoezel, wimper) worden bijgesneden tot het fotodeel: geen ingebakken tekst of logo.
 # "facial" wordt bijgesneden boven de zwarte balk in de aangeleverde foto.
-PHOTOS='slide-1|Royal slide 1.png|-
+PHOTOS='slide-1|Royal slide 1.png|775 775 185 1
 slide-2|Royal slide 2.png|-
 slide-3|Royal3.jpg|-
 eigenaresse|Royal Eigenaresse.jpg|-

@@ -25,7 +25,7 @@
 :root {
   --gutter: 20px;
   --bar-h: 44px;
-  --header-h: 76px;
+  --header-h: 92px;
   --focus: var(--color-brand-green);
   /* Het lotusblad uit het logo: twee ronde, twee spitse hoeken. */
   --petal: 0 1.4em 0 1.4em;
@@ -39,7 +39,7 @@
 
 @media (min-width: 1024px) {
   :root {
-    --header-h: 100px;
+    --header-h: 132px;
   }
 }
 
