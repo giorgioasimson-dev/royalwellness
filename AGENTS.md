@@ -40,3 +40,13 @@ Zie `docs/DESIGN_TOOLS.md`. Als een skill of tool in strijd is met deze regels, 
 - Geheimen (zoals een 21st-API-sleutel) nooit in de repo; de sleutel staat alleen in de lokale tooling van Giorgio.
 - `image-to-code-skill` alleen in een omgeving met beeldgeneratie (Codex); gegenereerde referentiebeelden zijn ontwerp, geen echte foto's van Royal en mogen niet als zodanig worden gepubliceerd.
 
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
